@@ -1,0 +1,32 @@
+{% comment %}
+  카테고리 필터 탭. 글이 있는 카테고리만 보여주고,
+  보여줄 카테고리가 2개 미만이면 탭 줄 자체를 숨깁니다.
+  include.cats      : _data/categories.yml의 목록 (site.data.categories.blog 등)
+  include.kind      : "book"이면 서평 글(book_info 있음)만, 아니면 서평이 아닌 글만 셉니다.
+  include.all_label : "전체" 탭 이름
+{% endcomment %}
+{% assign tab_count = 0 %}
+{% capture tab_buttons %}
+  {% for c in include.cats %}
+    {% assign n = 0 %}
+    {% for post in site.posts %}
+      {% if post.categories[0] == c.id %}
+        {% if include.kind == "book" %}
+          {% if post.book_info %}{% assign n = n | plus: 1 %}{% endif %}
+        {% else %}
+          {% unless post.book_info %}{% assign n = n | plus: 1 %}{% endunless %}
+        {% endif %}
+      {% endif %}
+    {% endfor %}
+    {% if n > 0 %}
+      {% assign tab_count = tab_count | plus: 1 %}
+  <button class="tab-btn" onclick="filterCategory('{{ c.id }}', this)">{{ c.label }}</button>
+    {% endif %}
+  {% endfor %}
+{% endcapture %}
+{% if tab_count > 1 %}
+<div class="filter-tabs">
+  <button class="tab-btn active" onclick="filterCategory('all', this)">{{ include.all_label }}</button>
+  {{ tab_buttons }}
+</div>
+{% endif %}

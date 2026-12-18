@@ -12,12 +12,7 @@ layout: default
 </section>
 
 <!-- Category Filtering Tabs for Blog -->
-<div class="filter-tabs">
-  <button class="tab-btn active" onclick="filterCategory('all', this)">전체 글</button>
-  <button class="tab-btn" onclick="filterCategory('인공지능', this)">인공지능 (AI)</button>
-  <button class="tab-btn" onclick="filterCategory('자료구조', this)">자료구조</button>
-  <button class="tab-btn" onclick="filterCategory('생각', this)">생각 · 에세이</button>
-</div>
+{% include filter-tabs.html cats=site.data.categories.blog kind="blog" all_label="전체 글" %}
 
 <!-- Blog Posts Grid -->
 <div class="posts-grid">

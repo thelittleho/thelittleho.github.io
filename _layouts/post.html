@@ -17,8 +17,9 @@ layout: default
   {% if page.book_info %}
   <div class="book-spotlight">
     {% assign cat_name = page.categories[0] | default: '독서' %}
+    {% assign cover = page.book_info.cover_url | strip %}
     <div class="mini-book-wrapper">
-      {% if page.book_info.cover_url %}
+      {% if cover.size > 0 %}
       <div class="real-book-cover" style="width: 106px; height: 152px;">
         <img src="{{ page.book_info.cover_url | relative_url }}" alt="{{ page.book_info.title }}" class="real-book-img">
         <div class="real-book-spine-crease"></div>
@@ -37,8 +38,16 @@ layout: default
     </div>
     <div class="book-spotlight-info">
       <h4>『{{ page.book_info.title }}』</h4>
-      <p>저자: {{ page.book_info.author }} · 출판사: {{ page.book_info.publisher | default: "기타" }}</p>
-      <div class="book-stars">평점: ★ {{ page.book_info.rating | default: "5.0" }} · 완독: {{ page.book_info.read_date | default: page.date | date: "%Y.%m" }}</div>
+      <p>저자: {{ page.book_info.author }}{% if page.book_info.publisher %} · 출판사: {{ page.book_info.publisher }}{% endif %}</p>
+      {% assign has_rating = false %}
+      {% if page.book_info.rating > 0 %}{% assign has_rating = true %}{% endif %}
+      {% if has_rating or page.book_info.read_date %}
+      <div class="book-stars">
+        {%- if has_rating %}평점: ★ {{ page.book_info.rating }}{% endif -%}
+        {%- if has_rating and page.book_info.read_date %} · {% endif -%}
+        {%- if page.book_info.read_date %}완독: {{ page.book_info.read_date }}{% endif -%}
+      </div>
+      {% endif %}
     </div>
   </div>
   {% endif %}

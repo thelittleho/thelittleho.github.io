@@ -1,0 +1,21 @@
+# 필터 탭에 쓰는 카테고리 목록입니다.
+# id는 글 front matter의 categories 첫 번째 값과 같아야 합니다.
+# 글이 하나도 없는 카테고리는 탭에 나타나지 않습니다.
+
+blog:
+  - id: 인공지능
+    label: 인공지능 (AI)
+  - id: 자료구조
+    label: 자료구조
+  - id: 생각
+    label: 생각 · 에세이
+
+library:
+  - id: 인문
+    label: 인문 · 사색
+  - id: 문학
+    label: 소설 · 문학
+  - id: 성장
+    label: 성장 · 자기계발
+  - id: 기술
+    label: 기술 · 엔지니어링
