@@ -12,13 +12,7 @@ layout: default
 </section>
 
 <!-- Reading Category Filtering Tabs -->
-<div class="filter-tabs">
-  <button class="tab-btn active" onclick="filterCategory('all', this)">모든 도서</button>
-  <button class="tab-btn" onclick="filterCategory('인문', this)">인문 · 사색</button>
-  <button class="tab-btn" onclick="filterCategory('문학', this)">소설 · 문학</button>
-  <button class="tab-btn" onclick="filterCategory('성장', this)">성장 · 자기계발</button>
-  <button class="tab-btn" onclick="filterCategory('기술', this)">기술 · 엔지니어링</button>
-</div>
+{% include filter-tabs.html cats=site.data.categories.library kind="book" all_label="모든 도서" %}
 
 <!-- Books Grid -->
 <div class="posts-grid">
@@ -28,8 +22,9 @@ layout: default
     <a href="{{ post.url | relative_url }}">
       <div class="card-banner">
         {% assign cat_name = post.categories[0] | default: '독서' %}
+        {% assign cover = post.book_info.cover_url | strip %}
         <div class="mini-book-wrapper">
-          {% if post.book_info.cover_url %}
+          {% if cover.size > 0 %}
           <div class="real-book-cover">
             <img src="{{ post.book_info.cover_url | relative_url }}" alt="{{ post.book_info.title }}" class="real-book-img">
             <div class="real-book-spine-crease"></div>
@@ -41,7 +36,7 @@ layout: default
             <div class="mini-book-inner">
               <span class="mini-book-symbol">🌿</span>
               <div class="mini-book-title">{{ post.book_info.title | default: post.title }}</div>
-              <div class="mini-book-author">{{ post.book_info.author | default: "The Little Forest" }}</div>
+              <div class="mini-book-author">{{ post.book_info.author }}</div>
             </div>
           </div>
           {% endif %}
@@ -62,7 +57,9 @@ layout: default
       
       <div class="book-badge-strip">
         <span class="book-author">『{{ post.book_info.title }}』 {{ post.book_info.author }}</span>
-        <span class="book-stars">★ {{ post.book_info.rating | default: "5.0" }}</span>
+        {% if post.book_info.rating > 0 %}
+        <span class="book-stars">★ {{ post.book_info.rating }}</span>
+        {% endif %}
       </div>
     </div>
   </article>

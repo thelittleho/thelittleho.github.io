@@ -11,22 +11,42 @@ layout: default
       책등을 클릭하면 해당 도서의 깊은 서평으로 이동합니다.
     </p>
 
-    <!-- Reading Stats Strip -->
+    <!-- Reading Stats Strip: 서평 글(book_info가 있는 글)만으로 계산 -->
+    {% assign book_count = 0 %}
+    {% assign rated_count = 0 %}
+    {% assign rating_sum = 0.0 %}
+    {% assign page_sum = 0 %}
+    {% for post in site.posts %}
+      {% if post.book_info %}
+        {% assign book_count = book_count | plus: 1 %}
+        {% if post.book_info.rating > 0 %}
+          {% assign rated_count = rated_count | plus: 1 %}
+          {% assign rating_sum = rating_sum | plus: post.book_info.rating %}
+        {% endif %}
+        {% if post.book_info.pages > 0 %}
+          {% assign page_sum = page_sum | plus: post.book_info.pages %}
+        {% endif %}
+      {% endif %}
+    {% endfor %}
     <div class="reading-stats-strip">
       <div class="stat-item">
         <span>완독하여 쌓아 올린 책</span>
-        <strong>{{ site.posts.size }}권</strong>
+        <strong>{{ book_count }}권</strong>
       </div>
+      {% if rated_count > 0 %}
       <div class="stat-divider"></div>
       <div class="stat-item">
         <span>평균 평점</span>
-        <strong style="color: var(--accent-amber);">★ 4.9</strong>
+        <strong style="color: var(--accent-amber);">★ {{ rating_sum | divided_by: rated_count | round: 1 }}</strong>
       </div>
+      {% endif %}
+      {% if page_sum > 0 %}
       <div class="stat-divider"></div>
       <div class="stat-item">
         <span>지식의 높이</span>
-        <strong>1,680 pages</strong>
+        <strong>{{ page_sum }} pages</strong>
       </div>
+      {% endif %}
     </div>
   </header>
 
@@ -63,7 +83,9 @@ layout: default
                 <span class="spine-author">{{ post.book_info.author }}</span>
               </div>
               <div class="spine-right">
-                <span class="spine-rating">★ {{ post.book_info.rating | default: "5.0" }}</span>
+                {% if post.book_info.rating > 0 %}
+                <span class="spine-rating">★ {{ post.book_info.rating }}</span>
+                {% endif %}
                 <span class="spine-hover-hint">서평 펼치기 📖 →</span>
               </div>
             </div>
